@@ -1,0 +1,40 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  rag-api-aws — keyless lexical retrieval API on AWS Lambda behind an HTTP API.
+  This template is validated in CI (cfn-lint) but is NOT deployed from this repo.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 10
+    MemorySize: 256
+    Architectures:
+      - arm64
+
+Resources:
+  SearchFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: ragapi.handler.handler
+      CodeUri: ../
+      Description: TF-IDF retrieval over the bundled corpus
+      Events:
+        Search:
+          Type: HttpApi
+          Properties:
+            Path: /search
+            Method: GET
+        Health:
+          Type: HttpApi
+          Properties:
+            Path: /health
+            Method: GET
+
+Outputs:
+  ApiBaseUrl:
+    Description: Base URL of the deployed HTTP API (populated only on a real deploy)
+    Value: !Sub 'https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  FunctionArn:
+    Description: ARN of the search Lambda function
+    Value: !GetAtt SearchFunction.Arn
