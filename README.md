@@ -1,9 +1,25 @@
 # rag-api-aws
 
+[![CI](https://github.com/shilpa-angadi/rag-api-aws/actions/workflows/ci.yml/badge.svg)](https://github.com/shilpa-angadi/rag-api-aws/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A **keyless** retrieval API for RAG: TF-IDF lexical search over a bundled corpus, returning ranked
 passages with citations. It ships as a **FastAPI** app and as an **AWS Lambda** handler wired up by an
 **AWS SAM** template — the infrastructure is **validated in CI (cfn-lint) but not deployed**, so running
 this repo costs nothing and needs no AWS account or keys.
+
+## Demo
+
+<img src="assets/demo.svg" alt="rag-api-aws demo" width="720">
+
+```console
+$ uv run ragapi search "run code in functions that scale to zero"
+[0.448] deployment — Serverless deployment
+[0.088] testing — Testing
+[0.065] embeddings — Embeddings
+```
+
+The top retrieved passages with similarity scores and citations for a query.
+
 
 ## Why it's built this way
 
